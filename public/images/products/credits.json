@@ -1,0 +1,174 @@
+{
+  "keyboards": [
+    {
+      "file": "0.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/QWERTY_keyboard.jpg/1920px-QWERTY_keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "QWERTY keyboard.jpg",
+      "artist": "MichaelMaggs",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:QWERTY_keyboard.jpg"
+    },
+    {
+      "file": "1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Alphanumeric_keyboard.jpg/1920px-Alphanumeric_keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Alphanumeric keyboard.jpg",
+      "artist": "R. Jason Brunson, U.S. Navy",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Alphanumeric_keyboard.jpg"
+    },
+    {
+      "file": "2.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Backlit_keyboard.jpg/1920px-Backlit_keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Backlit keyboard.jpg",
+      "artist": "Colin",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
+    },
+    {
+      "file": "3.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Keyboard_Close_Up.jpg/1920px-Keyboard_Close_Up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Keyboard Close Up.jpg",
+      "artist": "Alexander-design",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Keyboard_Close_Up.jpg"
+    }
+  ],
+  "mice": [
+    {
+      "file": "0.jpg",
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Wheel_mouse.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Wheel mouse.JPG",
+      "artist": "Qurren",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wheel_mouse.JPG"
+    },
+    {
+      "file": "1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Computer_mouse_1_2015-02-28.JPG/1920px-Computer_mouse_1_2015-02-28.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Computer mouse 1 2015-02-28.JPG",
+      "artist": "FASTILY",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Computer_mouse_1_2015-02-28.JPG"
+    },
+    {
+      "file": "2.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/ComputerMouseCloseup3.jpg/1920px-ComputerMouseCloseup3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "ComputerMouseCloseup3.jpg",
+      "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup3.jpg"
+    },
+    {
+      "file": "3.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Microsoft_Serial_Mouse_2.0A-8524.jpg/1920px-Microsoft_Serial_Mouse_2.0A-8524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Microsoft Serial Mouse 2.0A-8524.jpg",
+      "artist": "Raimond Spekking",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Microsoft_Serial_Mouse_2.0A-8524.jpg"
+    }
+  ],
+  "memory-ram": [],
+  "storage": [
+    {
+      "file": "0.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/LG_GRAM_15Z970%2C_SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB%2C_SAMSUNG_PROTABLE_SSD_T3_500GB%2C_SAMSUNG_PROTABLE_SSD_T5_1TB_%26_SAMSUNG_SATA_SSD_870_QVO_1TB.jpg/1920px-LG_GRAM_15Z970%2C_SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB%2C_SAMSUNG_PROTABLE_SSD_T3_500GB%2C_SAMSUNG_PROTABLE_SSD_T5_1TB_%26_SAMSUNG_SATA_SSD_870_QVO_1TB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "LG GRAM 15Z970, SAMSUNG PROTABLE SSD T7 SHIELD 4TB, SAMSUNG PROTABLE SSD T3 500GB, SAMSUNG PROTABLE SSD T5 1TB & SAMSUNG SATA SSD 870 QVO 1TB.jpg",
+      "artist": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LG_GRAM_15Z970,_SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB,_SAMSUNG_PROTABLE_SSD_T3_500GB,_SAMSUNG_PROTABLE_SSD_T5_1TB_%26_SAMSUNG_SATA_SSD_870_QVO_1TB.jpg"
+    },
+    {
+      "file": "1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/OCZ_Core_Series_V2_SATA_II_30GB_2.5%22_Solid_State_Drive_%28SSD%29.jpg/1920px-OCZ_Core_Series_V2_SATA_II_30GB_2.5%22_Solid_State_Drive_%28SSD%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "OCZ Core Series V2 SATA II 30GB 2.5\" Solid State Drive (SSD).jpg",
+      "artist": "Takashi Kiso from Okinawa, Japan",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:OCZ_Core_Series_V2_SATA_II_30GB_2.5%22_Solid_State_Drive_(SSD).jpg"
+    },
+    {
+      "file": "2.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Samsung_T5_Portable_External_SSD_%28Solid_State_Drive%29_%2843544308485%29.jpg/1920px-Samsung_T5_Portable_External_SSD_%28Solid_State_Drive%29_%2843544308485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Samsung T5 Portable External SSD (Solid State Drive) (43544308485).jpg",
+      "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Samsung_T5_Portable_External_SSD_(Solid_State_Drive)_(43544308485).jpg"
+    },
+    {
+      "file": "3.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/SAMSUNG_PROTABLE_SSD_T5_EVO_8TB_%26_SAMSUNG_PROTABLE_SSD_T9_4TB_REAR_SIDE.jpg/1920px-SAMSUNG_PROTABLE_SSD_T5_EVO_8TB_%26_SAMSUNG_PROTABLE_SSD_T9_4TB_REAR_SIDE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "SAMSUNG PROTABLE SSD T5 EVO 8TB & SAMSUNG PROTABLE SSD T9 4TB REAR SIDE.jpg",
+      "artist": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:SAMSUNG_PROTABLE_SSD_T5_EVO_8TB_%26_SAMSUNG_PROTABLE_SSD_T9_4TB_REAR_SIDE.jpg"
+    }
+  ],
+  "pc-cases": [
+    {
+      "file": "0.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Case_modding-PC_case_-_gamescom_2009_PNr%C2%B00141.JPG/1920px-Case_modding-PC_case_-_gamescom_2009_PNr%C2%B00141.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Case modding-PC case - gamescom 2009 PNr°0141.JPG",
+      "artist": "D-Kuru",
+      "license": "CC BY-SA 3.0 at",
+      "source": "https://commons.wikimedia.org/wiki/File:Case_modding-PC_case_-_gamescom_2009_PNr%C2%B00141.JPG"
+    },
+    {
+      "file": "1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Case_modding-case_modders_-_gamescom_2009_PNr%C2%B00146.JPG/1920px-Case_modding-case_modders_-_gamescom_2009_PNr%C2%B00146.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Case modding-case modders - gamescom 2009 PNr°0146.JPG",
+      "artist": "D-Kuru",
+      "license": "CC BY-SA 3.0 at",
+      "source": "https://commons.wikimedia.org/wiki/File:Case_modding-case_modders_-_gamescom_2009_PNr%C2%B00146.JPG"
+    },
+    {
+      "file": "2.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Case_modding_at_gamescom_2009_-_PC_case_PNr%C2%B00203.JPG/1920px-Case_modding_at_gamescom_2009_-_PC_case_PNr%C2%B00203.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Case modding at gamescom 2009 - PC case PNr°0203.JPG",
+      "artist": "D-Kuru",
+      "license": "CC BY-SA 3.0 at",
+      "source": "https://commons.wikimedia.org/wiki/File:Case_modding_at_gamescom_2009_-_PC_case_PNr%C2%B00203.JPG"
+    },
+    {
+      "file": "3.jpg",
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Computer_case_-_Full_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Computer case - Full Tower.jpg",
+      "artist": "Dmitry Makeev",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Computer_case_-_Full_Tower.jpg"
+    }
+  ],
+  "laptop-bags": [],
+  "chargers-adapters": [
+    {
+      "file": "0.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Lenovo_Thinkpad_charge_adapter.jpg/1920px-Lenovo_Thinkpad_charge_adapter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Lenovo Thinkpad charge adapter.jpg",
+      "artist": "Flanoz",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lenovo_Thinkpad_charge_adapter.jpg"
+    },
+    {
+      "file": "1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/USB_mobile_phone_charger_with_four_ports_and_Quick_Charge_3.0_%28HC-376%29.jpg/1920px-USB_mobile_phone_charger_with_four_ports_and_Quick_Charge_3.0_%28HC-376%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "USB mobile phone charger with four ports and Quick Charge 3.0 (HC-376).jpg",
+      "artist": "Almanta",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:USB_mobile_phone_charger_with_four_ports_and_Quick_Charge_3.0_(HC-376).jpg"
+    },
+    {
+      "file": "2.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Inside_of_Mobile_Charger_Adapter_01.jpg/1920px-Inside_of_Mobile_Charger_Adapter_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Inside of Mobile Charger Adapter 01.jpg",
+      "artist": "Ganesh Mohan T",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Inside_of_Mobile_Charger_Adapter_01.jpg"
+    },
+    {
+      "file": "3.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Canon_AC_POWER_SUPPLY_ADAPTER_K30352.jpg/1920px-Canon_AC_POWER_SUPPLY_ADAPTER_K30352.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Canon AC POWER SUPPLY ADAPTER K30352.jpg",
+      "artist": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canon_AC_POWER_SUPPLY_ADAPTER_K30352.jpg"
+    }
+  ]
+}

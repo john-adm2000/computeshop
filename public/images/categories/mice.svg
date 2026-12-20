@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164e63"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect width="600" height="600" fill="url(#grid)"/>
+  <circle cx="520" cy="80" r="140" fill="#ffffff" fill-opacity="0.07"/>
+  <circle cx="60" cy="540" r="100" fill="#ffffff" fill-opacity="0.05"/>
+  <ellipse cx="300" cy="300" rx="90" ry="140" fill="none" stroke="#fff" stroke-width="16"/>
+    <path d="M300 160 v280" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <rect x="290" y="230" width="20" height="60" rx="10" fill="#fff"/>
+  <text x="300" y="530" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">Mice</text>
+  <text x="300" y="560" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#67e8f9" text-anchor="middle" letter-spacing="3">TECHBAZAAR.IN</text>
+</svg>

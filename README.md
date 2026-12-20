@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechBazaar — Computer & Accessories Ecommerce (India)
 
-## Getting Started
+A full-stack ecommerce storefront built with **Next.js 16 (App Router, Cache Components)**, **Prisma 7**, and **PostgreSQL** (local Prisma Postgres dev server — no Docker required).
 
-First, run the development server:
+## Features
+
+- **Storefront**: home page, category browsing (nested categories), product detail pages, search, pagination
+- **Filters**: brand checkboxes, price ranges, sorting (price, rating, newest, discount)
+- **Cart**: persistent client-side cart (localStorage) with quantity management
+- **Checkout**: Indian address form (state/pincode validation), Cash on Delivery, order creation with stock decrement and oversell protection
+- **Order success / tracking**: order confirmation page with order lookup
+- **SEO**: per-page metadata, OpenGraph/Twitter cards, JSON-LD (Organization, WebSite + SearchAction, Product, BreadcrumbList), `sitemap.xml`, `robots.txt`, canonical URLs
+- **Performance**: Partial Prerendering — static shell + cached product data (`use cache`, `cacheLife`, `cacheTag`)
+
+## Tech stack
+
+- Next.js 16.5, React 19, TypeScript, Tailwind CSS v4
+- Prisma 7 + `@prisma/adapter-pg` (node-postgres driver adapter)
+- Local Prisma Postgres via `prisma dev` (swap `DATABASE_URL` for any Postgres in production)
+
+## Getting started
 
 ```bash
+# 1. Start the local database server (keep this running)
+npm run db:dev
+
+# Copy the DATABASE_URL it prints into .env if it differs
+
+# 2. Apply migrations + seed the catalogue
+npx prisma migrate dev
+npm run db:seed
+
+# 3. Run the app
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Useful commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Dev server |
+| `npm run build` / `npm start` | Production build / serve |
+| `npm run lint` | ESLint |
+| `npm run db:dev` | Local Prisma Postgres server |
+| `npm run db:migrate` | Create/apply migrations |
+| `npm run db:seed` | Seed categories, brands, 69 products |
+| `npm run db:reset` | Reset DB and re-run migrations + seed |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                  # App Router pages
+  page.tsx            # Home
+  category/[slug]/    # Category listing + filters
+  product/[slug]/     # Product detail
+  search/             # Search results
+  cart/ checkout/     # Cart & checkout
+  order-success/      # Order confirmation + tracking
+  sitemap.ts robots.ts
+components/           # UI components (cart, header, filters, checkout…)
+lib/
+  prisma.ts           # PrismaClient singleton (PrismaPg adapter)
+  data.ts             # Cached data-access functions ('use cache')
+  actions.ts          # Server actions (placeOrder)
+  orders.ts           # Order lookups
+prisma/
+  schema.prisma       # DB schema
+  seed.ts             # Catalogue seed data
+  migrations/
+scripts/gen-images.mjs# Generates category placeholder SVGs
+public/images/categories/ # Product/category images (SVG placeholders)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Payment integration (next step)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Checkout currently creates orders with `paymentMethod: COD` and
+`paymentStatus: PENDING`. To add online payments later:
 
-## Deploy on Vercel
+1. Add a payment gateway service in `lib/payments/` (e.g. Razorpay).
+2. In `app/checkout`, add a "Pay Online" option that creates a payment order,
+   opens the gateway checkout, and verifies the signature in a route handler
+   or server action.
+3. Update `Order.paymentStatus` to `PAID` on successful verification and set
+   `paymentMethod` accordingly. The `ONLINE` enum value already exists.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Product/category images are local SVG placeholders — replace
+  `ProductImage.url` values (or extend the seed) with real image URLs and add
+  the host to `images.remotePatterns` in `next.config.ts`.
+- `NEXT_PUBLIC_SITE_URL` controls canonical URLs, sitemap and OG tags — set it
+  to the production domain before deploying.
