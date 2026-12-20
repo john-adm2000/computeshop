@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -9,7 +8,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Stars } from "@/components/stars";
 import { ProductCardView } from "@/components/product-card";
 import { PdpActions } from "@/components/pdp-actions";
-import { SITE } from "@/lib/constants";
+import { PdpGallery } from "@/components/pdp-gallery";
+import { DeliveryCheck } from "@/components/delivery-check";
+import { SITE, FREE_SHIPPING_THRESHOLD } from "@/lib/constants";
 
 export async function generateMetadata({
   params,
@@ -123,72 +124,53 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
       <Breadcrumbs items={crumbs} />
 
       <div className="grid gap-8 lg:grid-cols-2">
-        {/* Image */}
-        <div>
-          <div className="relative aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
-            <Image
-              src={image}
-              alt={product.images[0]?.alt ?? product.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              priority
-            />
-            {discount > 0 && (
-              <span className="absolute left-4 top-4 rounded-lg bg-red-600 px-3 py-1.5 text-sm font-bold text-white">
-                {discount}% OFF
-              </span>
-            )}
-          </div>
-          {product.images.length > 1 && (
-            <div className="mt-3 flex gap-2">
-              {product.images.map((img) => (
-                <div
-                  key={img.id}
-                  className="relative h-20 w-20 overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800"
-                >
-                  <Image src={img.url} alt={img.alt ?? product.name} fill sizes="80px" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        {/* Image gallery */}
+        <PdpGallery
+          images={product.images.map((img) => ({ url: img.url, alt: img.alt }))}
+          productName={product.name}
+        />
 
         {/* Info */}
         <div>
           {product.brand && (
             <Link
               href={`/search?q=${encodeURIComponent(product.brand.name)}`}
-              className="text-sm font-semibold uppercase tracking-wide text-brand-600 hover:underline dark:text-brand-400"
+              className="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
             >
               {product.brand.name}
             </Link>
           )}
-          <h1 className="mt-1 text-2xl font-extrabold leading-tight text-gray-900 dark:text-white sm:text-3xl">
+          <h1 className="mt-1 text-xl font-bold leading-snug text-gray-900 dark:text-white sm:text-2xl">
             {product.name}
           </h1>
           <div className="mt-2">
             <Stars rating={product.rating} count={product.ratingCount} />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-baseline gap-3">
-            <span className="text-3xl font-extrabold text-gray-900 dark:text-white">
-              {formatINR(product.price)}
-            </span>
-            {product.compareAtPrice != null && product.compareAtPrice > product.price && (
-              <>
-                <span className="text-lg text-gray-400 line-through dark:text-gray-500">
+          {/* Price block — Flipkart style */}
+          <div className="mt-4 border-b border-gray-200 pb-4 dark:border-gray-800">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-3xl font-bold text-gray-900 dark:text-white">
+                {formatINR(product.price)}
+              </span>
+              {product.compareAtPrice != null && product.compareAtPrice > product.price && (
+                <span className="text-base text-gray-400 line-through dark:text-gray-500">
                   {formatINR(product.compareAtPrice)}
                 </span>
-                <span className="rounded-md bg-green-100 px-2 py-0.5 text-sm font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
-                  Save {formatINR(product.compareAtPrice - product.price)}
+              )}
+              {discount > 0 && (
+                <span className="text-base font-bold text-green-600 dark:text-green-400">
+                  {discount}% off
                 </span>
-              </>
-            )}
+              )}
+            </div>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              {product.compareAtPrice != null && product.compareAtPrice > product.price
+                ? `You save ${formatINR(product.compareAtPrice - product.price)} · `
+                : ""}
+              Inclusive of all taxes
+            </p>
           </div>
-          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            Inclusive of all taxes
-          </p>
 
           <p
             className={`mt-3 text-sm font-semibold ${inStock ? "text-green-600" : "text-red-600"}`}
@@ -200,13 +182,32 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
               : "Out of Stock"}
           </p>
 
+          {/* Offers */}
+          <div className="mt-4 rounded-md border border-gray-200 p-4 dark:border-gray-800">
+            <p className="text-sm font-bold text-gray-900 dark:text-white">Available offers</p>
+            <ul className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+              <li className="flex gap-2">
+                <span className="font-bold text-brand-600">•</span>
+                Bank Offer — 10% instant discount up to ₹1,000 on select debit/credit cards
+              </li>
+              <li className="flex gap-2">
+                <span className="font-bold text-brand-600">•</span>
+                Free shipping on orders over ₹{FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}
+              </li>
+              <li className="flex gap-2">
+                <span className="font-bold text-brand-600">•</span>
+                No-cost EMI available on orders above ₹5,000
+              </li>
+            </ul>
+          </div>
+
           {product.shortDesc && (
             <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
               {product.shortDesc}
             </p>
           )}
 
-          <div className="mt-6">
+          <div className="mt-5">
             <PdpActions
               product={{
                 id: product.id,
@@ -221,8 +222,10 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             />
           </div>
 
+          <DeliveryCheck />
+
           {/* Highlights */}
-          <div className="mt-6 space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm dark:border-gray-800 dark:bg-gray-900">
+          <div className="mt-5 space-y-2 rounded-md border border-gray-200 bg-gray-50 p-4 text-sm dark:border-gray-800 dark:bg-gray-900">
             {[
               `Free shipping on orders over ₹999`,
               `Cash on Delivery available`,
@@ -288,7 +291,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
           <h2 className="mb-5 text-xl font-bold text-gray-900 dark:text-white">
             Related Products
           </h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {related.map((p) => (
               <ProductCardView key={p.id} product={p} />
             ))}

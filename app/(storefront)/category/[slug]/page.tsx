@@ -143,10 +143,13 @@ async function CategoryContent({
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside className="w-full shrink-0 lg:w-60">
-          <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 lg:sticky lg:top-40">
-            <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+          <div className="rounded-md border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 lg:sticky lg:top-40">
+            <h2 className="mb-1 text-sm font-bold text-gray-900 dark:text-white">
               Filters
             </h2>
+            <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
+              {result.total} products
+            </p>
             <Suspense>
               <CategoryFilters brands={brands} resultCount={result.total} />
             </Suspense>
@@ -171,7 +174,7 @@ async function CategoryContent({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                 {result.products.map((p) => (
                   <ProductCardView key={p.id} product={p} />
                 ))}
@@ -190,7 +193,7 @@ export default function CategoryPage(props: PageProps<"/category/[slug]">) {
     <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
       <Suspense
         fallback={
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {Array.from({ length: 9 }).map((_, i) => (
               <div
                 key={i}

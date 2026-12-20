@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/components/cart-provider";
-import { HideOnAdmin } from "@/components/hide-on-admin";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { getTopCategories } from "@/lib/data";
 import { SITE } from "@/lib/constants";
 
 const geistSans = Geist({
@@ -103,15 +98,7 @@ function JsonLd() {
   );
 }
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const categories = await getTopCategories();
-  const navCategories = categories.map((c) => ({
-    id: c.id,
-    name: c.name,
-    slug: c.slug,
-    children: c.children.map((ch) => ({ id: ch.id, name: ch.name, slug: ch.slug })),
-  }));
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
@@ -119,15 +106,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-white dark:bg-gray-950">
         <JsonLd />
-        <CartProvider>
-          <HideOnAdmin>
-            <SiteHeader categories={navCategories} />
-          </HideOnAdmin>
-          <main className="flex-1">{children}</main>
-          <HideOnAdmin>
-            <SiteFooter />
-          </HideOnAdmin>
-        </CartProvider>
+        {children}
       </body>
     </html>
   );

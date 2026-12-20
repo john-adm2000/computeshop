@@ -44,6 +44,11 @@ export function CartView() {
   }
 
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_CHARGE;
+  const mrpSubtotal = items.reduce(
+    (s, i) => s + (i.compareAtPrice && i.compareAtPrice > i.price ? i.compareAtPrice : i.price) * i.qty,
+    0
+  );
+  const savings = mrpSubtotal - subtotal;
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
@@ -126,16 +131,22 @@ export function CartView() {
         ))}
       </div>
 
-      {/* Summary */}
-      <div className="h-fit rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 lg:sticky lg:top-40">
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white">Order Summary</h2>
+      {/* Price details — Flipkart style */}
+      <div className="h-fit rounded-md border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900 lg:sticky lg:top-40">
+        <h2 className="text-base font-bold uppercase tracking-wide text-gray-900 dark:text-white">Price Details</h2>
         <dl className="mt-4 space-y-2.5 text-sm">
           <div className="flex justify-between">
-            <dt className="text-gray-500 dark:text-gray-400">Subtotal ({items.reduce((s, i) => s + i.qty, 0)} items)</dt>
-            <dd className="font-medium text-gray-900 dark:text-white">{formatINR(subtotal)}</dd>
+            <dt className="text-gray-600 dark:text-gray-400">Price ({items.reduce((s, i) => s + i.qty, 0)} items)</dt>
+            <dd className="font-medium text-gray-900 dark:text-white">{formatINR(mrpSubtotal)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-gray-500 dark:text-gray-400">Shipping</dt>
+            <dt className="text-gray-600 dark:text-gray-400">Discount</dt>
+            <dd className="font-medium text-green-600 dark:text-green-400">
+              {savings > 0 ? `-${formatINR(savings)}` : formatINR(0)}
+            </dd>
+          </div>
+          <div className="flex justify-between">
+            <dt className="text-gray-600 dark:text-gray-400">Delivery Charges</dt>
             <dd className="font-medium text-gray-900 dark:text-white">
               {shipping === 0 ? (
                 <span className="text-green-600">FREE</span>
@@ -145,12 +156,12 @@ export function CartView() {
             </dd>
           </div>
           {shipping > 0 && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">
+            <p className="rounded-sm bg-amber-50 px-3 py-2 text-xs text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">
               Add {formatINR(FREE_SHIPPING_THRESHOLD - subtotal)} more for free shipping
             </p>
           )}
-          <div className="flex justify-between border-t border-gray-200 pt-3 dark:border-gray-700">
-            <dt className="font-bold text-gray-900 dark:text-white">Total</dt>
+          <div className="flex justify-between border-t border-dashed border-gray-200 pt-3 dark:border-gray-700">
+            <dt className="font-bold text-gray-900 dark:text-white">Total Amount</dt>
             <dd className="text-lg font-extrabold text-gray-900 dark:text-white">
               {formatINR(subtotal + shipping)}
             </dd>
@@ -158,9 +169,9 @@ export function CartView() {
         </dl>
         <Link
           href="/checkout"
-          className="mt-5 block rounded-lg bg-brand-600 py-3.5 text-center text-sm font-bold text-white transition-colors hover:bg-brand-700"
+          className="mt-5 block rounded-sm bg-acc-500 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-acc-600"
         >
-          Proceed to Checkout
+          Place Order
         </Link>
         <Link
           href="/"

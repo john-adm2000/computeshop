@@ -53,7 +53,7 @@ export function PdpActions({ product }: { product: PdpProduct }) {
       {/* Qty selector */}
       <div className="flex items-center gap-3">
         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Qty:</span>
-        <div className="flex items-center rounded-lg border border-gray-300 dark:border-gray-700">
+        <div className="flex items-center rounded-sm border border-gray-300 dark:border-gray-700">
           <button
             type="button"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -62,7 +62,7 @@ export function PdpActions({ product }: { product: PdpProduct }) {
           >
             −
           </button>
-          <span className="w-10 text-center text-sm font-semibold">{qty}</span>
+          <span className="w-10 border-x border-gray-300 text-center text-sm font-semibold dark:border-gray-700">{qty}</span>
           <button
             type="button"
             onClick={() => setQty((q) => Math.min(product.stock, q + 1))}
@@ -78,23 +78,23 @@ export function PdpActions({ product }: { product: PdpProduct }) {
         )}
       </div>
 
-      {/* Actions */}
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+      {/* Actions — Flipkart style: yellow Add to Cart, orange Buy Now */}
+      <div className="mt-5 flex gap-3">
         <button
           type="button"
           onClick={handleAdd}
           disabled={outOfStock}
-          className={`flex-1 rounded-lg px-6 py-3.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-            added ? "bg-green-600 text-white" : "bg-brand-600 text-white hover:bg-brand-700"
+          className={`flex-1 rounded-sm px-4 py-3.5 text-sm font-bold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+            added ? "bg-green-600 text-white" : "bg-warn-500 text-gray-900 hover:bg-warn-400"
           }`}
         >
-          {outOfStock ? "Out of Stock" : added ? "✓ Added to Cart" : "Add to Cart"}
+          {outOfStock ? "Out of Stock" : added ? "✓ Added" : "Add to Cart"}
         </button>
         <button
           type="button"
           onClick={handleBuy}
           disabled={outOfStock}
-          className="flex-1 rounded-lg border-2 border-brand-600 px-6 py-3.5 text-sm font-bold text-brand-600 transition-colors hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-gray-800"
+          className="flex-1 rounded-sm bg-acc-500 px-4 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-acc-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Buy Now
         </button>

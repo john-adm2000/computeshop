@@ -5,17 +5,28 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
-  --color-brand-950: #172554;
+  --color-brand-50: #fffbeb;
+  --color-brand-100: #fef3c7;
+  --color-brand-200: #fde68a;
+  --color-brand-300: #fcd34d;
+  --color-brand-400: #fbbf24;
+  --color-brand-500: #f59e0b;
+  --color-brand-600: #d97706;
+  --color-brand-700: #b45309;
+  --color-brand-800: #92400e;
+  --color-brand-900: #78350f;
+  --color-brand-950: #451a03;
+  --color-acc-50: #fff4ec;
+  --color-acc-100: #ffe6d5;
+  --color-acc-200: #fecdaa;
+  --color-acc-300: #fdab7d;
+  --color-acc-400: #fb8314;
+  --color-acc-500: #fb641b;
+  --color-acc-600: #e04e0f;
+  --color-acc-700: #b93d10;
+  --color-warn-400: #ffc200;
+  --color-warn-500: #ff9f00;
+  --color-warn-600: #f59e0b;
 }
 
 :root {

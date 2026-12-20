@@ -394,7 +394,7 @@ export function CheckoutForm({
         <button
           type="submit"
           disabled={placing}
-          className="mt-5 w-full rounded-lg bg-brand-600 py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-5 w-full rounded-sm bg-acc-500 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-acc-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {placing ? "Placing Order…" : `Place Order · ${formatINR(total)}`}
         </button>

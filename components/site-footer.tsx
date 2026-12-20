@@ -22,7 +22,7 @@ const SUPPORT_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
+    <footer className="mt-16 border-t border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-gray-900">
       <div className="grid w-full gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
           <div className="flex items-center gap-2">
