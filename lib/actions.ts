@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "./prisma";
+import { getSessionCustomerId } from "./customer-auth";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_CHARGE } from "./constants";
 import { randomUUID } from "node:crypto";
 
@@ -18,6 +19,7 @@ export type PlaceOrderInput = {
   pincode: string;
   notes?: string;
   paymentMethod?: "COD" | "ONLINE";
+  saveAddress?: boolean;
 };
 
 export type PlaceOrderResult =
@@ -102,6 +104,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     const total = subtotal + shippingCharge;
 
     const orderNumber = `TB-${randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase()}`;
+    const customerId = await getSessionCustomerId();
 
     await prisma.$transaction(async (tx) => {
       // Guard against overselling: decrement only if enough stock remains
@@ -119,6 +122,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       await tx.order.create({
         data: {
           orderNumber,
+          customerId,
           customerName,
           email: input.email?.trim() || null,
           phone,
@@ -147,6 +151,22 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
           },
         },
       });
+
+      // Save the delivery address to the customer's account if requested
+      if (customerId && input.saveAddress) {
+        await tx.customerAddress.create({
+          data: {
+            customerId,
+            name: customerName,
+            phone,
+            addressLine1,
+            addressLine2: input.addressLine2?.trim() || null,
+            city,
+            state,
+            pincode,
+          },
+        });
+      }
     });
 
     return { ok: true, orderNumber };

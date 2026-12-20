@@ -97,7 +97,9 @@ export function SiteFooter() {
       <div className="border-t border-gray-200 py-4 dark:border-gray-800">
         <div className="flex w-full flex-col items-center justify-between gap-2 px-4 text-xs text-gray-500 dark:text-gray-500 sm:flex-row sm:px-6 lg:px-8">
           <p>© {year} {SITE.name}. All rights reserved.</p>
-          <p>Prices include all taxes. Free shipping over ₹999.</p>
+          <p>
+            Prices include all taxes. Free shipping over ₹999.
+          </p>
         </div>
       </div>
     </footer>

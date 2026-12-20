@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/cart-provider";
+import { HideOnAdmin } from "@/components/hide-on-admin";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getTopCategories } from "@/lib/data";
@@ -119,9 +120,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-white dark:bg-gray-950">
         <JsonLd />
         <CartProvider>
-          <SiteHeader categories={navCategories} />
+          <HideOnAdmin>
+            <SiteHeader categories={navCategories} />
+          </HideOnAdmin>
           <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <HideOnAdmin>
+            <SiteFooter />
+          </HideOnAdmin>
         </CartProvider>
       </body>
     </html>

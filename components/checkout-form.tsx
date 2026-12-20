@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCart } from "./cart-provider";
@@ -13,11 +13,52 @@ const inputCls =
 
 const labelCls = "mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300";
 
-export function CheckoutForm() {
+type CheckoutCustomer = { name: string; email: string; phone: string };
+type CheckoutAddress = {
+  id: string;
+  label: string | null;
+  name: string | null;
+  phone: string | null;
+  addressLine1: string;
+  addressLine2: string | null;
+  city: string;
+  state: string;
+  pincode: string;
+  isDefault: boolean;
+};
+
+export function CheckoutForm({
+  customer,
+  addresses = [],
+}: {
+  customer?: CheckoutCustomer | null;
+  addresses?: CheckoutAddress[];
+}) {
   const { items, hydrated, subtotal, clearCart } = useCart();
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [placing, setPlacing] = useState(false);
+
+  const defaultAddress = addresses.find((a) => a.isDefault) ?? addresses[0];
+  const loggedIn = !!customer;
+
+  function applyAddress(a: CheckoutAddress | undefined) {
+    const f = formRef.current;
+    if (!f || !a) return;
+    const set = (name: string, v: string) => {
+      const el = f.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+      if (el) el.value = v;
+    };
+    set("customerName", a.name ?? customer?.name ?? "");
+    set("phone", a.phone ?? customer?.phone ?? "");
+    set("email", customer?.email ?? "");
+    set("addressLine1", a.addressLine1);
+    set("addressLine2", a.addressLine2 ?? "");
+    set("city", a.city);
+    set("state", a.state);
+    set("pincode", a.pincode);
+  }
 
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_CHARGE;
   const total = subtotal + shipping;
@@ -43,6 +84,7 @@ export function CheckoutForm() {
       pincode: str("pincode"),
       notes: str("notes") || undefined,
       paymentMethod: "COD",
+      saveAddress: loggedIn && fd.get("saveAddress") === "on",
     });
 
     if (result.ok) {
@@ -77,7 +119,7 @@ export function CheckoutForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-3">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-3">
       <div className="space-y-8 lg:col-span-2">
         {error && (
           <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-400">
@@ -103,6 +145,7 @@ export function CheckoutForm() {
                 autoComplete="name"
                 className={inputCls}
                 placeholder="e.g. Rahul Sharma"
+                defaultValue={defaultAddress?.name ?? customer?.name ?? ""}
               />
             </div>
             <div>
@@ -120,6 +163,7 @@ export function CheckoutForm() {
                 autoComplete="tel"
                 className={inputCls}
                 placeholder="10-digit mobile number"
+                defaultValue={defaultAddress?.phone ?? customer?.phone ?? ""}
               />
             </div>
             <div>
@@ -133,6 +177,7 @@ export function CheckoutForm() {
                 autoComplete="email"
                 className={inputCls}
                 placeholder="you@example.com"
+                defaultValue={customer?.email ?? ""}
               />
             </div>
           </div>
@@ -143,6 +188,27 @@ export function CheckoutForm() {
           <h2 className="mb-4 text-base font-bold text-gray-900 dark:text-white">
             2. Shipping Address
           </h2>
+          {addresses.length > 0 && (
+            <div className="mb-4">
+              <label className={labelCls}>Use a saved address</label>
+              <select
+                className={inputCls}
+                defaultValue={defaultAddress?.id ?? ""}
+                onChange={(e) =>
+                  applyAddress(addresses.find((a) => a.id === e.target.value))
+                }
+              >
+                <option value="">Choose a saved address…</option>
+                {addresses.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.label ? `${a.label} — ` : ""}
+                    {a.addressLine1}, {a.city}
+                    {a.isDefault ? " (Default)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="addressLine1" className={labelCls}>
@@ -156,6 +222,7 @@ export function CheckoutForm() {
                 autoComplete="address-line1"
                 className={inputCls}
                 placeholder="House no., street, area"
+                defaultValue={defaultAddress?.addressLine1 ?? ""}
               />
             </div>
             <div className="sm:col-span-2">
@@ -169,6 +236,7 @@ export function CheckoutForm() {
                 autoComplete="address-line2"
                 className={inputCls}
                 placeholder="Landmark, locality"
+                defaultValue={defaultAddress?.addressLine2 ?? ""}
               />
             </div>
             <div>
@@ -183,13 +251,14 @@ export function CheckoutForm() {
                 autoComplete="address-level2"
                 className={inputCls}
                 placeholder="e.g. Bengaluru"
+                defaultValue={defaultAddress?.city ?? ""}
               />
             </div>
             <div>
               <label htmlFor="state" className={labelCls}>
                 State <span className="text-red-500">*</span>
               </label>
-              <select id="state" name="state" required defaultValue="" className={inputCls}>
+              <select id="state" name="state" required defaultValue={defaultAddress?.state ?? ""} className={inputCls}>
                 <option value="" disabled>
                   Select state
                 </option>
@@ -214,9 +283,21 @@ export function CheckoutForm() {
                 autoComplete="postal-code"
                 className={inputCls}
                 placeholder="6-digit pincode"
+                defaultValue={defaultAddress?.pincode ?? ""}
               />
             </div>
           </div>
+          {loggedIn && (
+            <label className="mt-4 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <input
+                type="checkbox"
+                name="saveAddress"
+                defaultChecked
+                className="h-4 w-4 rounded border-gray-300 text-brand-600"
+              />
+              Save this address to my account
+            </label>
+          )}
         </section>
 
         {/* Payment */}
